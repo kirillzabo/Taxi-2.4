@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123d35"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Такси"><meta name="apple-mobile-web-app-capable" content="yes"><title>Такси · Учёт смен</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--bg:#f3f5f7;--card:#fff;--text:#172b29;--muted:#63736f;--line:#dfe6e4;--accent:#123d35;--green:#187653;--red:#b84040;--soft:#e7f1ed;--input:#f8faf9;--shadow:0 3px 15px #16352c0a}
+body.dark{color-scheme:dark;--bg:#171e20;--card:#242e30;--text:#e6efeb;--muted:#a7b8b3;--line:#39484a;--accent:#164a40;--green:#75d6a8;--red:#ff9090;--soft:#304741;--input:#20292b;--shadow:none}
+@media(prefers-color-scheme:dark){body.system{color-scheme:dark;--bg:#171e20;--card:#242e30;--text:#e6efeb;--muted:#a7b8b3;--line:#39484a;--accent:#164a40;--green:#75d6a8;--red:#ff9090;--soft:#304741;--input:#20292b;--shadow:none}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #59a88e;outline-offset:2px}.app{max-width:680px;margin:auto;padding:20px 16px 100px}header{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.3px;margin-bottom:12px}.muted,small{color:var(--muted)}.muted{font-size:13px}.hero{background:linear-gradient(125deg,#123d35,#226551);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}.hero small{color:#c2dfd5}.big{font-size:clamp(32px,8vw,46px);font-weight:750;letter-spacing:-1.5px;overflow-wrap:anywhere}.hero .split{margin-top:15px;border-top:1px solid #ffffff35;padding-top:12px}.split,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}label{display:block;font-size:13px;color:var(--muted)}input,select{display:block;width:100%;min-width:0;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:5px;font-size:16px}input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#267357}.check{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--text)}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.primary,.secondary{border:0;border-radius:13px;padding:12px 16px;font-weight:650}.primary{background:var(--accent);color:white;width:100%;font-size:16px}.secondary{background:var(--soft);color:var(--text)}.danger{color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:3;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.tabs button{flex:1;max-width:150px;background:none;border:0;color:var(--muted);font-size:11px;padding:5px 2px;border-radius:12px}.tabs button.active{color:var(--green);background:var(--soft);font-weight:700}.tabs svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.screen[hidden]{display:none}.positive{color:var(--green)}.negative{color:var(--red)}.pill{display:inline-block;background:var(--soft);border-radius:20px;padding:4px 9px;font-size:12px}.period{display:flex;gap:8px;margin-bottom:12px;align-items:center}.period select{margin:0}.barrow{display:grid;grid-template-columns:35px 1fr 75px;gap:8px;align-items:center;margin:8px 0;font-size:12px}.track{height:12px;border-radius:8px;background:var(--soft);overflow:hidden}.bar{height:100%;background:#29976e;border-radius:8px}.bar.loss{background:#cf6565}.notice{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--card);border-radius:13px;padding:12px 18px;z-index:5;max-width:90%;box-shadow:var(--shadow)}.stack>*+*{margin-top:12px}.dangerbox{border-color:var(--red)}.empty{text-align:center;padding:24px;color:var(--muted)}.statval{font-size:23px;font-weight:700}.divider{margin:14px 0;border:0;border-top:1px solid var(--line)}@media(min-width:580px){.app{padding-top:30px}.card{padding:22px}}
+.totalExpense{font-size:20px;margin:8px 0 14px;border-bottom:2px solid var(--line)}.expenseItem{margin:13px 0}.expenseRow{border:0;padding:3px 0 7px}.expenseTrack{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:4px}.expenseTrack div{height:100%;border-radius:9px}.expenseItem small{font-size:11px}
+</style></head><body><main class="app"><header><div><h1>Такси · Учёт</h1><div class="muted" id="subtitle">Учёт рабочих смен</div></div><span class="pill">Личный учёт</span></header>
+<section id="home" class="screen">
+<div class="hero"><small>Чистый результат смены</small><div class="big" id="net">0</div><div class="split"><div><small>Доход</small><div id="income"></div></div><div><small>Расходы</small><div id="expense"></div></div></div></div>
+<div class="card"><h2>Смена</h2><label>Дата<input id="date" type="date"></label><label class="check"><input id="off" type="checkbox">Выходной</label><div id="workFields" class="stack" style="margin-top:14px"><label class="check"><input id="newCar" type="checkbox">Смена машины</label><label id="startWrap" hidden>Одометр новой машины в начале смены<input id="carStart" type="number" min="0" step="0.1"></label><div class="grid"><label>Одометр, км<input id="odo" type="number" min="0" step="0.1"></label><div><small>Пробег за смену</small><div class="statval" id="km">0 км</div></div></div><div class="muted" id="previous"></div></div></div>
+<div id="finance"><div class="card"><h2>Доходы</h2><div class="grid"><label>Uklon<input id="uklon" type="number" min="0" step=".01"></label><label>OnTaxi<input id="ontaxi" type="number" min="0" step=".01"></label><label>Частные поездки<input id="levak" type="number" min="0" step=".01"></label></div></div>
+<div class="card"><h2>Расходы смены</h2><div class="grid"><label>Аренда<input id="rent" type="number" min="0" step=".01"></label><label>Зарядка<input id="charge" type="number" min="0" step=".01"></label><label>Мойка<input id="wash" type="number" min="0" step=".01"></label><label>Доп. зарядка<input id="extraCharge" type="number" min="0" step=".01"></label><label>Доп. расходы<input id="extra" type="number" min="0" step=".01"></label></div></div></div>
+<button class="primary" id="save">Сохранить смену</button></section>
+<section id="history" class="screen" hidden><div class="card"><h2>История смен</h2><label>Месяц<input id="filter" type="month"></label><button class="secondary" id="all" style="margin-top:10px">Все даты</button></div><div id="historyList"></div></section>
+<section id="analytics" class="screen" hidden><div class="card"><h2>Аналитика</h2><div class="period"><select id="range"><option value="day">День</option><option value="week">Неделя</option><option value="month" selected>Месяц</option></select><input id="anchor" type="date"></div><div id="stats"></div></div><div class="card"><h2>Результат по сменам</h2><div id="bars"></div></div><div class="card"><h2>Сводка расходов</h2><div class="muted">За выбранный период</div><div id="breakdown"></div></div></section>
+<section id="settings" class="screen" hidden><div class="card stack"><h2>Настройки</h2><label>Стартовый одометр<input id="sodo" type="number" min="0" step=".1"></label><div class="grid"><label>Аренда по умолчанию<input id="srent" type="number" min="0" step=".01"></label><label>Зарядка по умолчанию<input id="scharge" type="number" min="0" step=".01"></label><label>Стоимость мойки<input id="swash" type="number" min="0" step=".01"></label><label>День мойки<select id="washDay"><option value="1">Понедельник</option><option value="2">Вторник</option><option value="3">Среда</option><option value="4">Четверг</option><option value="5">Пятница</option><option value="6">Суббота</option><option value="0">Воскресенье</option></select></label></div><label>Тема<select id="theme"><option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label><button class="primary" id="saveSettings">Сохранить настройки</button></div>
+<div class="card"><h2>Данные</h2><p class="muted">Копия содержит все смены и настройки. Импорт заменяет текущие данные после подтверждения.</p><div class="actions"><button class="secondary" id="backup">Копия JSON</button><button class="secondary" id="csv">Экспорт CSV</button><button class="secondary" id="importBtn">Восстановить</button><input hidden id="file" type="file" accept=".json,application/json" style="display:none"></div></div></section>
+</main>
+<nav class="tabs" id="nav"></nav><div class="notice" id="toast" hidden role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='taxi_tracker_v4';
+const defaults={startOdo:0,rent:1200,charge:200,wash:200,washDay:5,theme:'system'};
+const num=x=>Math.max(0,Number(x)||0);
+const fmt=x=>Number(x||0).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const dateStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dateStr(new Date());
+const dt=s=>new Date(s+'T12:00:00');
+const shift=(s,n)=>{let d=dt(s);d.setDate(d.getDate()+n);return dateStr(d)};
+const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(dt(s))&&dateStr(dt(s))===s;
+let data={settings:{...defaults},days:[]};
+function normalize(raw){
+ if(!raw||typeof raw!=='object'||!Array.isArray(raw.days))throw Error('Неверный формат копии');
+ const s={...defaults,...raw.settings};
+ const settings={startOdo:num(s.startOdo),rent:num(s.rent),charge:num(s.charge),wash:num(s.wash),washDay:Math.min(6,Math.floor(num(s.washDay))),theme:['system','light','dark'].includes(s.theme)?s.theme:'system'};
+ const seen=new Set(),days=[];
+ for(const d of raw.days){if(!d||!validDate(d.date)||seen.has(d.date))continue;seen.add(d.date);
+ let rent=d.costs?.rent??settings.rent,charge=d.costs?.charge??settings.charge,wash=d.costs?.wash??(d.wash?settings.wash:0);
+ days.push({date:d.date,carStart:d.carStart==null?null:num(d.carStart),off:!!d.off,excluded:!!d.excluded,odo:num(d.odo),uklon:num(d.uklon),ontaxi:num(d.ontaxi),levak:num(d.levak),extra:num(d.extra),extraCharge:num(d.extraCharge),costs:{rent:num(rent),charge:num(charge),wash:num(wash)}});
+ }
+ return {settings,days};
+}
+try{let raw=localStorage.getItem(KEY);if(raw)data=normalize(JSON.parse(raw));else data.settings.startOdo=67721}catch(e){console.error(e)}
+let toastTimer;
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('Не удалось сохранить данные в браузере');return false}}
+function sorted(){return [...data.days].sort((a,b)=>a.date.localeCompare(b.date))}
+function prior(date){let p=data.settings.startOdo;for(const d of sorted())if(d.date<date&&!d.excluded&&!d.off&&d.odo)p=d.odo;return p}
+function metrics(d,p){if(d.off||d.excluded)return {i:0,e:0,k:0,n:0};let i=d.uklon+d.ontaxi+d.levak,e=d.costs.rent+d.costs.charge+d.costs.wash+(d.extraCharge||0)+d.extra,k=d.odo?Math.max(0,Math.round((d.odo-(d.carStart??p))*10)/10):0;return {i,e,k,n:i-e}}
+function totals(days){let result={i:0,e:0,k:0,n:0,count:0};for(const d of days){let m=metrics(d,prior(d.date));for(const k of ['i','e','k','n'])result[k]+=m[k];if(!d.off&&!d.excluded)result.count++}return result}
+const fields=['odo','uklon','ontaxi','levak','rent','charge','wash','extra','extraCharge'];
+function loadDay(date){if(!validDate(date))return;let d=data.days.find(x=>x.date===date&&!x.excluded),s=data.settings;
+ $('date').value=date;$('off').checked=!!d?.off;$('newCar').checked=d?.carStart!=null;$('carStart').value=d?.carStart??'';
+ for(const id of ['odo','uklon','ontaxi','levak','extra','extraCharge'])$(id).value=d?.[id]||'';
+ $('rent').value=d?.costs.rent??s.rent;$('charge').value=d?.costs.charge??s.charge;
+ $('wash').value=d?.costs.wash??(dt(date).getDay()===s.washDay?s.wash:0);
+ $('save').textContent=d?'Сохранить изменения':'Сохранить смену';preview();
+}
+function formDay(){return {date:$('date').value,carStart:$('newCar').checked?num($('carStart').value):null,off:$('off').checked,excluded:false,odo:num($('odo').value),uklon:num($('uklon').value),ontaxi:num($('ontaxi').value),levak:num($('levak').value),extra:num($('extra').value),extraCharge:num($('extraCharge').value),costs:{rent:num($('rent').value),charge:num($('charge').value),wash:num($('wash').value)}}}
+function preview(){let d=formDay(),p=d.carStart??prior(d.date),m=metrics(d,p);$('startWrap').hidden=!$('newCar').checked;$('startWrap').style.display=$('newCar').checked?'block':'none';$('net').textContent=fmt(m.n);$('income').textContent=fmt(m.i);$('expense').textContent=fmt(m.e);$('km').textContent=fmt(m.k)+' км';$('previous').textContent='Предыдущий одометр · '+fmt(p)+' км';$('finance').hidden=d.off;$('finance').style.display=d.off?'none':'';$('workFields').style.display=d.off?'none':''}
+$('date').addEventListener('change',()=>loadDay($('date').value));
+for(const id of [...fields,'off','newCar','carStart'])$(id).addEventListener('input',preview);
+$('save').onclick=()=>{let d=formDay();if(!validDate(d.date)||d.date>today())return toast('Выберите прошедшую дату или сегодня');
+ if(!d.off){if(d.carStart!=null&&($('carStart').value===''||!$('carStart').checkValidity()))return toast('Укажите стартовый одометр новой машины');if(!$('odo').value||d.odo<(d.carStart??prior(d.date)))return toast('Проверьте одометр и предыдущее значение');
+ const next=sorted().find(x=>x.date>d.date&&!x.off&&!x.excluded&&x.odo);if(next&&next.carStart==null&&d.odo>next.odo)return toast('Одометр превышает значение следующей смены');
+ if(fields.some(id=>$(id).value!==''&&(!$(id).checkValidity())))return toast('Проверьте введённые значения');
+ }else{d.carStart=null;for(const k of ['odo','uklon','ontaxi','levak','extra','extraCharge'])d[k]=0;d.costs={rent:0,charge:0,wash:0}}
+ let old=data.days;data.days=[...old.filter(x=>x.date!==d.date),d];if(!persist()){data.days=old;return}loadDay(d.date);toast('Смена сохранена');
+};
+const icons=[
+ '<path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/>',
+ '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h8m-8 3h5"/>',
+ '<path d="M4 20h16M7 17v-5m5 5V7m5 10V3"/>',
+ '<circle cx="12" cy="12" r="4"/><path d="m9 3-1 3-3 1-2 4 2 2 1 4 4 3 3-1 4 1 3-4-1-3 2-3-2-4-4-1-2-2z"/>'
+];
+const screens=['home','history','analytics','settings'],names=['Главная','История','Аналитика','Настройки'];
+let current='home';
+screens.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+names[i];b.dataset.screen=s;b.onclick=()=>show(s);$('nav').append(b)});
+function show(s){current=s;for(const id of screens)$(id).hidden=id!==s;for(const b of $('nav').children){b.classList.toggle('active',b.dataset.screen===s);b.setAttribute('aria-current',b.dataset.screen===s?'page':'false')}
+ if(s==='history')renderHistory();if(s==='analytics')renderStats();if(s==='settings')loadSettings();window.scrollTo(0,0)}
+function makeLine(label,value,cls=''){let el=document.createElement('div');el.className='line';let a=document.createElement('span'),b=document.createElement('b');a.textContent=label;b.textContent=value;b.className=cls;el.append(a,b);return el}
+function renderHistory(){let list=$('historyList');list.replaceChildren();let f=$('filter').value;let days=sorted().reverse().filter(d=>!f||d.date.startsWith(f));
+ if(!days.length){list.innerHTML='<div class="card empty">Смен пока нет</div>';return}
+ for(const d of days){let m=metrics(d,prior(d.date)),el=document.createElement('div');el.className='card';el.append(makeLine(dt(d.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}),d.excluded?'Исключено':d.off?'Выходной':fmt(m.n),m.n<0?'negative':'positive'));
+ let p=document.createElement('p');p.className='muted';p.textContent='Доход '+fmt(m.i)+' · Расходы '+fmt(m.e)+' · '+fmt(m.k)+' км';el.append(p);
+ let actions=document.createElement('div');actions.className='actions';let edit=document.createElement('button');edit.className='secondary';edit.textContent='Открыть';edit.onclick=()=>{show('home');loadDay(d.date)};actions.append(edit);
+ let toggle=document.createElement('button');toggle.className='secondary';toggle.textContent=d.excluded?'Восстановить':'Исключить';toggle.onclick=()=>{if(!d.excluded&&!confirm('Исключить смену из расчётов?'))return;d.excluded=!d.excluded;persist();renderHistory()};actions.append(toggle);el.append(actions);list.append(el)}
+}
+$('filter').onchange=renderHistory;$('all').onclick=()=>{$('filter').value='';renderHistory()};
+function bounds(){let s=$('anchor').value||today(),r=$('range').value;if(r==='week'){let d=dt(s);return [shift(s,-((d.getDay()+6)%7)),shift(s,6-((d.getDay()+6)%7))]}if(r==='month'){let d=dt(s);return [s.slice(0,7)+'-01',dateStr(new Date(d.getFullYear(),d.getMonth()+1,0))]}return [s,s]}
+function renderStats(){let [a,b]=bounds(),days=sorted().filter(d=>d.date>=a&&d.date<=b&&!d.excluded),t=totals(days);let box=$('stats');box.replaceChildren();for(const [l,v,c] of [['Чистый результат',fmt(t.n),t.n<0?'negative':'positive'],['Доход',fmt(t.i)],['Расходы',fmt(t.e)],['Пробег',fmt(t.k)+' км'],['Рабочих смен',t.count],['В среднем за смену',t.count?fmt(t.n/t.count):'—'],['Результат на км',t.k?fmt(t.n/t.k):'—']])box.append(makeLine(l,v,c));
+ let bars=$('bars');bars.replaceChildren();let max=Math.max(1,...days.filter(d=>!d.off).map(d=>Math.abs(metrics(d,prior(d.date)).n)));
+ for(const d of days.filter(d=>!d.off)){let n=metrics(d,prior(d.date)).n,row=document.createElement('div');row.className='barrow';row.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';row.firstChild.textContent=d.date.slice(8);let bar=row.querySelector('.bar');bar.style.width=Math.abs(n)/max*100+'%';bar.classList.toggle('loss',n<0);row.lastChild.textContent=fmt(n);bars.append(row)}
+ if(!bars.children.length)bars.textContent='Нет рабочих смен за период';
+ let sums={Аренда:0,Зарядка:0,'Доп. зарядка':0,Мойка:0,'Доп. расходы':0};
+ for(const d of days.filter(d=>!d.off)){sums.Аренда+=d.costs.rent;sums.Зарядка+=d.costs.charge;sums['Доп. зарядка']+=d.extraCharge;sums.Мойка+=d.costs.wash;sums['Доп. расходы']+=d.extra}
+ const breakdown=$('breakdown');breakdown.replaceChildren();
+ const total=makeLine('Всего расходов',fmt(t.e));total.classList.add('totalExpense');breakdown.append(total);
+ const colors=['#27785e','#479c88','#70b9a5','#c39645','#8295b2'];
+ Object.entries(sums).forEach(([label,value],i)=>{
+  const item=document.createElement('div');item.className='expenseItem';
+  const share=t.e?value/t.e*100:0;
+  const row=makeLine(label,fmt(value));row.classList.add('expenseRow');
+  const track=document.createElement('div');track.className='expenseTrack';
+  const bar=document.createElement('div');bar.style.width=share+'%';bar.style.background=colors[i];track.append(bar);
+  const percent=document.createElement('small');percent.textContent=fmt(Math.round(share*10)/10)+'% расходов';
+  item.append(row,track,percent);breakdown.append(item);
+ });
+}
+$('range').onchange=renderStats;$('anchor').onchange=renderStats;
+function theme(){document.body.className=data.settings.theme}
+function loadSettings(){let s=data.settings;for(const [id,v] of Object.entries({sodo:s.startOdo,srent:s.rent,scharge:s.charge,swash:s.wash,washDay:s.washDay,theme:s.theme}))$(id).value=v}
+$('saveSettings').onclick=()=>{if(['sodo','srent','scharge','swash'].some(id=>!$(id).checkValidity()))return toast('Проверьте значения');let old=data.settings;data.settings={startOdo:num($('sodo').value),rent:num($('srent').value),charge:num($('scharge').value),wash:num($('swash').value),washDay:Number($('washDay').value),theme:$('theme').value};if(!persist()){data.settings=old;return}theme();loadDay($('date').value);toast('Настройки сохранены')};
+function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$('backup').onclick=()=>download('taxi-backup-'+today()+'.json',JSON.stringify(data,null,2),'application/json');
+$('csv').onclick=()=>{let rows=[['Дата','Статус','Uklon','OnTaxi','Частные поездки','Одометр','Км','Аренда','Зарядка','Мойка','Доп. зарядка','Доп. расходы','Доход','Расходы','Итого'],...sorted().map(d=>{let m=metrics(d,prior(d.date));return [d.date,d.excluded?'Исключено':d.off?'Выходной':'Работа',d.uklon,d.ontaxi,d.levak,d.odo,m.k,d.costs.rent,d.costs.charge,d.costs.wash,d.extraCharge,d.extra,m.i,m.e,m.n]})];download('taxi-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),'text/csv')};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async()=>{let file=$('file').files[0];if(!file)return;try{let next=normalize(JSON.parse(await file.text()));if(confirm('Заменить текущие данные содержимым копии?')){let old=data;data=next;if(!persist()){data=old;return}theme();loadDay(today());loadSettings();toast('Копия восстановлена')}}catch(e){toast('Не удалось прочитать копию')}finally{$('file').value=''}};
+theme();$('filter').value=today().slice(0,7);$('anchor').value=today();$('subtitle').textContent=dt(today()).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});loadDay(today());show('home');
+</script></body></html>
+
+
